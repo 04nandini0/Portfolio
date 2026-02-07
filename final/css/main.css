@@ -1,0 +1,856 @@
+/*GOOGLE FONT & LOGOS*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* Font Awesome (icons you already use in HTML) */
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+
+/* Devicon (real programming language logos) */
+@import url("https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css");
+
+
+
+/* ============================ CSS VARIABLES ============================ */
+:root {
+  --bg-main: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --bg-accent: #eef2ff;
+  --bg-dark: #0f172a;
+
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #cbd5e1;
+
+  --primary: #6366f1;
+  --primary-soft: #e0e7ff;
+
+  --card-bg: #ffffff;
+  --border-soft: #e5e7eb;
+
+  --radius: 18px;
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/*============================ RESET ============================*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+/*============================ TYPOGRAPHY ============================*/
+h1, h2, h3 {
+  margin: 0 0 0.6em;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 300;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 1.6em;
+}
+
+strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ============================
+   LINKS & BUTTONS
+============================ */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.button,
+input[type="submit"] {
+  display: inline-block;
+  padding: 0.8em 2em;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+/* ============================
+   NAVIGATION
+============================ */
+
+#nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+  /*ANIMATION */
+  transform: translateY(-100%);
+  opacity: 0;
+  animation: navDrop 0.6s ease-out forwards;
+}
+
+/* Nav drop animation */
+@keyframes navDrop {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Nav container */
+#nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+
+  list-style: none;
+}
+
+/* === NS LOGO === */
+#nav ul::before {
+  content: "NS";
+  font-family: serif;
+  position: relative;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #111;
+  line-height: 1;
+}
+
+/* Nav list items */
+#nav li {
+  margin: 0;
+}
+
+/* Push menu items to the right */
+#nav li:first-child {
+  margin-left: auto;
+}
+
+/* Navigation links */
+#nav a {
+  position: relative;
+
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+
+  color: var(--text-main);
+  text-decoration: none;
+
+  padding: 0.25rem 1.5rem;
+  transition: color 0.3s ease;
+}
+
+/* Hover underline animation */
+#nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+
+  transition: width 0.3s ease;
+}
+
+/* Hover effect */
+#nav a:hover {
+  color: #6366f1;
+}
+
+#nav a:hover::after {
+  width: 100%;
+}
+
+/* Emphasize Home */
+#nav li:first-child a {
+  font-weight: 600;
+}
+
+/* Keyboard accessibility */
+#nav a:focus-visible {
+  outline: none;
+  color: #6366f1;
+}
+
+#nav a:focus-visible::after {
+  width: 100%;
+}
+
+/* ♿ Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  #nav {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ============================
+   LAYOUT HELPERS
+============================ */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 1.5em;
+}
+
+.container.medium {
+  max-width: 800px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2em;
+}
+
+.col-4 { flex: 1 1 calc(33.333% - 2em); }
+.col-6 { flex: 1 1 calc(50% - 2em); }
+.col-8 { flex: 1 1 calc(66.666% - 2em); }
+.col-12 { flex: 1 1 100%; }
+
+@media (max-width: 900px) {
+  .col-4, .col-6, .col-8 {
+    flex: 1 1 100%;
+  }
+}
+
+/* ============================
+   SECTIONS
+============================ */
+.wrapper {
+  padding: 7em 0;
+  text-align: center;
+}
+
+.wrapper.style1 {
+  background: #ffffff;
+}
+
+.wrapper.style2 {
+  background: var(--bg-soft);
+}
+
+.wrapper.style3 {
+  background: var(--bg-accent);
+}
+
+.wrapper.style4 {
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.wrapper.style4 h2,
+.wrapper.style4 p {
+  color: #ffffff;
+}
+
+/* ============================
+   HERO SECTION
+============================ */
+
+#top {
+  padding-top: 9em;
+  text-align: left;
+  overflow: hidden; /* important for slide animations */
+}
+
+/* ----------------------------
+   IMAGE (LEFT)
+---------------------------- */
+
+#top .image {
+  opacity: 0;
+  transform: translateX(-60px);
+  animation: heroImageIn 0.8s ease-out forwards;
+  animation-delay: 0.6s; /* after navbar */
+}
+
+#top .image img {
+  width: 100%;
+  border-radius: 50%;
+}
+
+/* ----------------------------
+   TEXT (RIGHT)
+---------------------------- */
+
+#top .col-8 {
+  opacity: 0;
+  transform: translateX(60px);
+  animation: heroTextIn 0.8s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+#top header p {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+/* ----------------------------
+   BUTTON (POP IN)
+---------------------------- */
+
+#top .button {
+  display: inline-block;
+  margin-top: 1.5rem;
+
+  opacity: 0;
+  transform: scale(0.9);
+  animation: heroButtonIn 0.4s ease-out forwards;
+  animation-delay: 1.4s;
+}
+
+
+/* ============================
+   KEYFRAMES
+============================ */
+
+@keyframes heroImageIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroTextIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes heroButtonIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================
+   REDUCED MOTION
+============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  #top .image,
+  #top .col-8,
+  #top .button {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ============================ CARDS(SKILLS & PROJECTS) ============================ */
+.box {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  padding: 2.2em;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+}
+
+.box:hover {
+  transform: translateY(-6px);
+}
+
+/* ============================ SKILL ICON BASE ============================ */
+
+.skill-icon {
+  position: relative;
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+  font-size: 0; /* disable font icons */
+}
+
+/* SVG injection */
+.skill-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* ============================ SVG LOGOS ============================ */
+
+/* HTML */
+.fa-html5::before {
+  background-image: url("https://cdn.simpleicons.org/html5/E34F26");
+}
+
+/* CSS */
+.fa-css3-alt::before {
+  background-image: url("https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg");
+}
+
+/* JavaScript */
+.fa-js::before {
+  background-image: url("https://cdn.simpleicons.org/javascript/F7DF1E");
+}
+
+/* C */
+.fa-code::before {
+  background-image: url("https://cdn.simpleicons.org/c/00599C");
+}
+
+/* Java */
+.fa-java::before {
+  background-image: url("https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg");
+}
+
+/* MySQL */
+.fa-database::before {
+  background-image: url("https://cdn.simpleicons.org/mysql/4479A1");
+}
+
+/* ============================ SKILL CARD BASE ============================ */
+
+.skill-box {
+  position: relative;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease, box-shadow 0.5s ease;
+}
+
+/* Front face content */
+.skill-box > * {
+  backface-visibility: hidden;
+}
+
+/* ============================ BACK FACE (PROFICIENCY) ============================ */
+
+.skill-box::after {
+  content: "Proficiency: Intermediate";
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  padding: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #444;
+
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: inherit;
+
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+}
+
+/* ============================ FLIP + GLOW ON HOVER ============================ */
+
+.skill-box:hover {
+  transform: rotateY(180deg) translateY(-6px);
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.25),
+    0 15px 40px rgba(99, 102, 241, 0.35),
+    0 0 60px rgba(224, 231, 255, 0.6);
+}
+
+/* Icon glow */
+.skill-box:hover .skill-icon::before {
+  transform: scale(1.12);
+  filter:
+    drop-shadow(0 0 8px rgba(99, 102, 241, 0.8))
+    drop-shadow(0 0 20px rgba(99, 102, 241, 0.5))
+    drop-shadow(0 0 40px rgba(99, 102, 241, 0.3));
+}
+
+/* ============================ SKILL BACK FACE TEXT STYLE ============================ */
+
+.skill-box::after {
+  font-style: italic;
+  color: #555;
+  letter-spacing: 0.2px;
+}
+
+/* ============================ SKILL BACK FACE TEXT STYLE ============================ */
+
+.skill-box::after {
+  font-style: italic;
+  color: #555;
+  letter-spacing: 0.2px;
+}
+
+/* ============================ SKILL PROFICIENCY (PROFESSIONAL) ============================ */
+
+/* HTML */
+.skill-box:has(.fa-html5)::after {
+  content: "Advanced & Strong understanding of semantic HTML, accessibility principles, and clean document structure";
+}
+
+/* CSS */
+.skill-box:has(.fa-css3-alt)::after {
+  content: "Advanced & Experience with responsive layouts, Flexbox, Grid, and modern CSS styling techniques";
+}
+
+/* JavaScript */
+.skill-box:has(.fa-js)::after {
+  content: "Beginner–Intermediate & Familiar with core JavaScript concepts, DOM manipulation, and basic interactivity";
+}
+
+/* C */
+.skill-box:has(.fa-code)::after {
+  content: "Solid foundation in procedural programming and problem-solving using C";
+}
+
+/* Java */
+.skill-box:has(.fa-java)::after {
+  content: "Proper Understanding of object-oriented programming concepts and Java syntax";
+}
+
+/* MySQL */
+.skill-box:has(.fa-database)::after {
+  content: "Beginner-Intermediate knowledge of relational databases, SQL queries, and schema design";
+}
+
+
+/* ============================ ACCESSIBILITY ============================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-box {
+    transition: none;
+    transform: none !important;
+  }
+
+  .skill-box::after {
+    display: none;
+  }
+}
+/* ============================
+   PROJECTS – CINEMATIC BRAND
+============================ */
+
+.projects-brand {
+  padding: 7rem 0;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5rem;
+  position: relative;
+}
+
+/* Vertical divider */
+.brand-divider {
+  position: absolute;
+  width: 1px;
+  height: 260px;
+  background: rgba(0, 0, 0, 0.18);
+  transform: scaleY(0);
+  transition: transform 0.6s ease;
+}
+
+/* Columns */
+.brand-col {
+  width: 280px;
+  text-align: center;
+  position: relative;
+}
+
+/* ============================
+   INITIAL HIDDEN STATES
+============================ */
+
+/* Logos start BIG at center line */
+.brand-icon {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%) scale(2.2);
+  opacity: 0;
+  font-size: 4rem;
+  transition:
+    transform 0.9s cubic-bezier(.22,1,.36,1),
+    opacity 0.4s ease;
+}
+
+/* Text fully hidden */
+.brand-title,
+.brand-sub,
+.brand-link {
+  opacity: 0 !important;
+  transform: translateY(16px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* Platform colors */
+.fa-github { color: #111; }
+.fa-linkedin { color: #0a66c2; }
+
+/* Typography */
+.brand-title {
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-top: 5.5rem;
+}
+
+.brand-sub {
+  font-size: 0.95rem;
+  font-style: italic;
+  opacity: 0.7;
+  margin: 0.6rem 0 1.4rem;
+}
+
+.brand-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2563eb;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.brand-link span {
+  transition: transform 0.3s ease;
+}
+
+.brand-link:hover span {
+  transform: translateX(6px);
+}
+
+/* ============================
+   ACTIVE SCROLL ANIMATION
+============================ */
+
+.brand-animate.active .brand-divider {
+  transform: scaleY(1);
+}
+
+/* Logos emerge from center line */
+.brand-animate.active .brand-col:first-child .brand-icon {
+  opacity: 1;
+  transform: translateX(-120%) scale(1);
+}
+
+.brand-animate.active .brand-col:last-child .brand-icon {
+  opacity: 1;
+  transform: translateX(20%) scale(1);
+}
+
+/* Text appears AFTER logos settle */
+.brand-animate.active .brand-title {
+  transition-delay: 0.8s;
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+.brand-animate.active .brand-sub {
+  transition-delay: 1s;
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+.brand-animate.active .brand-link {
+  transition-delay: 1.2s;
+  opacity: 1 !important;
+  transform: translateY(0);
+}
+
+/* ============================
+   MOBILE ADJUSTMENTS
+============================ */
+
+@media (max-width: 768px) {
+  .brand-row {
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .brand-divider {
+    width: 70%;
+    height: 1px;
+    transform: scaleX(0);
+  }
+
+  .brand-animate.active .brand-divider {
+    transform: scaleX(1);
+  }
+
+  .brand-icon {
+    position: relative;
+    left: auto;
+    transform: scale(0);
+  }
+
+  .brand-animate.active .brand-icon {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================ FORM ============================ */
+.input-container {
+  position: relative;
+  margin-bottom: 2em;
+}
+
+.input-container input,
+.input-container textarea {
+  width: 100%;
+  padding: 0.8em 0;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border-soft);
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Focus effect */
+.input-container input:focus,
+.input-container textarea:focus {
+  border-bottom: 2px solid var(--primary);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.15);
+}
+
+.input-container label {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  transition: 0.3s ease;
+  pointer-events: none;
+}
+
+/* Floating label when typing OR focus */
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label,
+.input-container textarea:focus + label,
+.input-container textarea:not(:placeholder-shown) + label {
+  top: -10px;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+.input-container input[type="email"]:focus + label,
+.input-container input[type="email"]:not(:placeholder-shown) + label {
+  top: -10px;
+  font-size: 0.75rem;
+  color: var(--primary);
+}
+
+/* Make text visible */
+input[type="email"] {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+input[type="email"]:focus {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+/* ============================ SOCIAL ICONS ============================ */
+ul.social {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+}
+
+ul.social a {
+  font-size: 1.6rem; /* bigger so logos show clearly */
+  color: #ffffff;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+ul.social a:hover {
+  transform: translateY(-4px);
+  color: var(--primary);
+}
+
+/* ============================ FOOTER ============================ */
+footer p {
+  margin-top: 2em;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  text-align: center;
+}
+
+/* ============================
+   SLOW FADE-UP ON SCROLL
+============================ */
+
+#contact .container > * {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: opacity, transform;
+}
+
+#contact.active .container > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger timing */
+#contact.active header { transition-delay: 0.1s; }
+#contact.active form { transition-delay: 0.3s; }
+#contact.active .social { transition-delay: 0.6s; }
+#contact.active footer p { transition-delay: 0.8s; }
+
+html {
+  scroll-behavior: smooth;
+}
